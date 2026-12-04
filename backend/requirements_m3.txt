@@ -1,0 +1,4 @@
+#Member 3 (Deterministic Rules Engine) dependencies
+pydantic>=2.7.0 
+pytest>=8.0.0 
+pytest-cov>=5.0.0
