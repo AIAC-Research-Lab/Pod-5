@@ -159,3 +159,26 @@ backend/requirements_m2.txt
 ```
 
 The mirror available for this README task does not include those application files. This README describes their reported scope and should be reconciled with the integrated repository before release.
+
+---
+
+## Frontend Application (`frontend/`)
+
+The ClaimPilot Next.js frontend provides role-based workspaces for **Policyholders (`CUSTOMER`)** and **Claims Managers (`MANAGER`)**, supporting both an offline mock mode (`NEXT_PUBLIC_USE_MOCKS=true`) and live FastAPI integration (`NEXT_PUBLIC_API_BASE_URL=http://localhost:8000`).
+
+### Key Capabilities
+
+- **Role-Based Access Control (RBAC)**: JWT authentication with `RoleGuard` separating Customer (`/customer`, `/customer/claims/new`, own `/claims/[sessionId]`) and Manager (`/manager`, `/manager/claims/[sessionId]`, `/claims/history`) routes.
+- **Live LangGraph Pipeline & SSE**: Real-time 5-node execution timeline (`useClaimStream`) handling `step_started`, `tool_completed`, `agent_thought`, `awaiting_approval`, and `error` events.
+- **Human-in-the-Loop (HITL) Workbench**: Managers can override extracted claim fields and trigger `/re-evaluate`, or finalize claims (`APPROVED` / `REJECTED`) with reviewer notes.
+- **Dark & Light Themes**: Built-in theme switching (`next-themes`) with semantic design tokens.
+
+### Running the Frontend
+
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+
+For full architecture and project documentation, see [docs/architecture.md](docs/architecture.md), [docs/project_report.md](docs/project_report.md), and [docs/frontend-architecture.md](docs/frontend-architecture.md).
