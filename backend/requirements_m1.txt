@@ -1,0 +1,7 @@
+pymupdf
+pdfplumber
+pillow
+pytesseract
+pydantic>=2,<3
+pytest
+pytest-asyncio
