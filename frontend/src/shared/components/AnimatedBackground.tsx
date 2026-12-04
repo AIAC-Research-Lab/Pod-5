@@ -15,20 +15,16 @@ interface Particle {
 
 const PARTICLE_PALETTE = [
   {
-    color: "rgba(34, 211, 238, 0.88)", // cyan-400
-    glow: "rgba(34, 211, 238, 0.65)",
+    color: "rgba(0, 183, 255, 0.72)", // #00B7FF
+    glow: "rgba(0, 183, 255, 0.4)",
   },
   {
-    color: "rgba(56, 189, 248, 0.88)", // sky-400
-    glow: "rgba(56, 189, 248, 0.65)",
+    color: "rgba(0, 107, 255, 0.68)", // #006BFF
+    glow: "rgba(0, 107, 255, 0.35)",
   },
   {
-    color: "rgba(14, 165, 233, 0.85)", // sky-500
-    glow: "rgba(14, 165, 233, 0.6)",
-  },
-  {
-    color: "rgba(59, 130, 246, 0.82)", // electric blue-500
-    glow: "rgba(59, 130, 246, 0.6)",
+    color: "rgba(56, 189, 248, 0.65)",
+    glow: "rgba(56, 189, 248, 0.35)",
   },
 ] as const;
 
@@ -124,12 +120,12 @@ export function AnimatedBackground(): React.ReactElement {
           const dy = p.y - other.y;
           const dist = Math.sqrt(dx * dx + dy * dy);
           if (dist < maxDist) {
-            const alpha = (1 - dist / maxDist) * 0.34;
+            const alpha = (1 - dist / maxDist) * 0.24;
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(other.x, other.y);
-            ctx.strokeStyle = `rgba(34, 211, 238, ${alpha.toFixed(3)})`;
-            ctx.lineWidth = 1.15;
+            ctx.strokeStyle = `rgba(0, 183, 255, ${alpha.toFixed(3)})`;
+            ctx.lineWidth = 1;
             ctx.stroke();
           }
         }
@@ -140,7 +136,7 @@ export function AnimatedBackground(): React.ReactElement {
         const p = particles[i];
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-        ctx.shadowBlur = p.isAccent ? 14 : 9;
+        ctx.shadowBlur = p.isAccent ? 10 : 6;
         ctx.shadowColor = p.glowColor;
         ctx.fillStyle = p.color;
         ctx.fill();
@@ -191,8 +187,8 @@ export function AnimatedBackground(): React.ReactElement {
       className="pointer-events-none absolute inset-0 z-0 overflow-hidden select-none"
     >
       {/* Subtle ambient radial glows */}
-      <div className="absolute -top-32 left-1/4 h-96 w-96 rounded-full bg-sky-400/15 blur-3xl dark:bg-sky-500/15" />
-      <div className="absolute top-1/3 right-1/5 h-80 w-80 rounded-full bg-cyan-400/15 blur-3xl dark:bg-cyan-500/15" />
+      <div className="absolute -top-32 left-1/4 h-96 w-96 rounded-full bg-[#00B7FF]/10 blur-3xl dark:bg-[#00B7FF]/[0.035]" />
+      <div className="absolute top-1/3 right-1/5 h-80 w-80 rounded-full bg-[#006BFF]/8 blur-3xl dark:bg-[#006BFF]/[0.025]" />
       <canvas ref={canvasRef} className="block h-full w-full" />
     </div>
   );

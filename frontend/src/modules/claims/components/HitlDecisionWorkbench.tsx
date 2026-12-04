@@ -89,7 +89,7 @@ export function HitlDecisionWorkbench({
   };
 
   return (
-    <Card className="border-primary/30 bg-card/95">
+    <Card className="border-border bg-card">
       <CardHeader className="pb-3">
         <CardTitle className="flex items-center gap-2 text-base">
           <SlidersHorizontal className="h-4 w-4 text-primary" aria-hidden="true" />
@@ -203,7 +203,7 @@ export function HitlDecisionWorkbench({
               type="button"
               disabled={isCompleted || busyAction !== null}
               onClick={() => void handleFinalize("APPROVED")}
-              className="gap-1.5 bg-emerald-600 text-white hover:bg-emerald-700"
+              className="gap-1.5 bg-emerald-600 text-white hover:bg-emerald-700 dark:border-[#22C55E]/35 dark:bg-[#22C55E]/15 dark:text-[#22C55E] dark:hover:border-[#22C55E]/60 dark:hover:bg-[#22C55E]/25 dark:[&_svg]:text-[#22C55E]"
             >
               <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
               <span>

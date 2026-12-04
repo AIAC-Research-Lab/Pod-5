@@ -48,16 +48,24 @@ import { dashboardService } from "../../services/dashboard.service";
 import type { DashboardMetrics } from "../../types/dashboard.types";
 
 const RISK_COLORS: Record<string, string> = {
-  LOW: "#10b981",
-  MEDIUM: "#f59e0b",
-  HIGH: "#f43f5e",
-  CRITICAL: "#e11d48",
+  LOW: "#22C55E",
+  MEDIUM: "#F59E0B",
+  HIGH: "#EF4444",
+  CRITICAL: "#DC2626",
 };
 
 const DECISION_COLORS: Record<string, string> = {
-  APPROVED: "#10b981",
-  REJECTED: "#f43f5e",
-  PENDING: "#0ea5e9",
+  APPROVED: "#22C55E",
+  REJECTED: "#EF4444",
+  PENDING: "#00B7FF",
+};
+
+const CHART_TOOLTIP_STYLE: React.CSSProperties = {
+  backgroundColor: "var(--popover)",
+  borderColor: "var(--border)",
+  color: "var(--popover-foreground)",
+  borderRadius: "0.5rem",
+  fontSize: "12px",
 };
 
 export function ManagerDashboardPage(): React.ReactElement {
@@ -258,14 +266,14 @@ export function ManagerDashboardPage(): React.ReactElement {
                   stroke="currentColor"
                   className="opacity-10"
                 />
-                <XAxis dataKey="name" tick={{ fontSize: 12 }} />
-                <YAxis allowDecimals={false} tick={{ fontSize: 12 }} />
-                <Tooltip />
+                <XAxis dataKey="name" tick={{ fontSize: 12, fill: "var(--muted-foreground)" }} />
+                <YAxis allowDecimals={false} tick={{ fontSize: 12, fill: "var(--muted-foreground)" }} />
+                <Tooltip contentStyle={CHART_TOOLTIP_STYLE} />
                 <Bar dataKey="value" radius={[4, 4, 0, 0]}>
                   {riskChartData.map((entry) => (
                     <Cell
                       key={entry.name}
-                      fill={RISK_COLORS[entry.name] ?? "#0ea5e9"}
+                      fill={RISK_COLORS[entry.name] ?? "#00B7FF"}
                     />
                   ))}
                 </Bar>
@@ -301,7 +309,7 @@ export function ManagerDashboardPage(): React.ReactElement {
                     />
                   ))}
                 </Pie>
-                <Tooltip />
+                <Tooltip contentStyle={CHART_TOOLTIP_STYLE} />
               </PieChart>
             </ResponsiveContainer>
           </CardContent>

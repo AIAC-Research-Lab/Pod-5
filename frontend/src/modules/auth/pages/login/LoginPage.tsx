@@ -10,7 +10,6 @@ import {
   House,
   Lock,
   Mail,
-  ShieldCheck,
   Sparkles,
   X,
 } from "lucide-react";
@@ -25,6 +24,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { ApiError, USE_MOCKS } from "@/shared/api-client";
+import { BrandLogo } from "@/shared/components/BrandLogo";
 import { ThemeToggle } from "@/shared/components/ThemeToggle";
 import { APP_ROUTES, sanitizeRedirectPath } from "@/shared/constants/routes";
 import { MOCK_ACCOUNTS } from "@/shared/mocks/claimpilot-mock-db";
@@ -85,22 +85,12 @@ export function LoginPage(): React.ReactElement {
     <div className="relative flex min-h-screen flex-col justify-between bg-background px-4 py-6 sm:px-8">
       <header className="mx-auto flex w-full max-w-5xl items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-3">
-          <Link
-            href={APP_ROUTES.HOME}
-            className="flex items-center gap-2.5 rounded-md transition-opacity hover:opacity-85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          >
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-sm">
-              <ShieldCheck className="h-5 w-5" aria-hidden="true" />
-            </div>
-            <div>
-              <span className="text-base font-semibold tracking-tight text-foreground">
-                ClaimPilot
-              </span>
-              <span className="ml-2 rounded border border-border bg-muted px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
-                {USE_MOCKS ? "Mock Mode" : "Live API"}
-              </span>
-            </div>
-          </Link>
+          <div className="flex items-center gap-2">
+            <BrandLogo size="md" href={APP_ROUTES.HOME} />
+            <span className="rounded border border-border bg-muted px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+              {USE_MOCKS ? "Mock Mode" : "Live API"}
+            </span>
+          </div>
 
           <Link
             href={APP_ROUTES.HOME}
@@ -128,19 +118,19 @@ export function LoginPage(): React.ReactElement {
             human-in-the-loop adjuster workbench.
           </p>
           <div className="grid grid-cols-3 gap-3 pt-2">
-            <div className="rounded-lg border border-border bg-card/60 p-3">
+            <div className="rounded-lg border border-border bg-card p-3">
               <p className="font-mono text-lg font-semibold text-foreground tabular-nums">
                 4-Node
               </p>
               <p className="text-xs text-muted-foreground">LangGraph Pipeline</p>
             </div>
-            <div className="rounded-lg border border-border bg-card/60 p-3">
+            <div className="rounded-lg border border-border bg-card p-3">
               <p className="font-mono text-lg font-semibold text-foreground tabular-nums">
                 SSE Live
               </p>
               <p className="text-xs text-muted-foreground">Execution Trace</p>
             </div>
-            <div className="rounded-lg border border-border bg-card/60 p-3">
+            <div className="rounded-lg border border-border bg-card p-3">
               <p className="font-mono text-lg font-semibold text-foreground tabular-nums">
                 RBAC
               </p>
@@ -150,7 +140,7 @@ export function LoginPage(): React.ReactElement {
         </section>
 
         <section className="lg:col-span-6">
-          <Card className="border-border/80 bg-card/90 shadow-lg backdrop-blur-sm">
+          <Card className="border-border bg-card">
             <CardHeader>
               <CardTitle className="text-xl">Sign in to ClaimPilot</CardTitle>
               <CardDescription>
@@ -271,7 +261,7 @@ export function LoginPage(): React.ReactElement {
                           className={`flex cursor-pointer flex-col items-start rounded-md border px-3 py-2.5 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                             isSelected
                               ? "border-primary bg-primary/10"
-                              : "border-border bg-muted/40 hover:border-primary/40 hover:bg-accent"
+                              : "border-border bg-surface-elevated hover:border-primary/40 hover:bg-accent"
                           }`}
                         >
                           <div className="flex w-full items-center justify-between gap-2">

@@ -24,6 +24,7 @@ import {
 import { useAuth } from "@/modules/auth";
 import { ApiError, USE_MOCKS } from "@/shared/api-client";
 import { AnimatedBackground } from "@/shared/components/AnimatedBackground";
+import { BrandLogo } from "@/shared/components/BrandLogo";
 import { ThemeToggle } from "@/shared/components/ThemeToggle";
 import { APP_ROUTES } from "@/shared/constants/routes";
 import { MOCK_ACCOUNTS } from "@/shared/mocks/claimpilot-mock-db";
@@ -71,27 +72,17 @@ export default function HomePage(): React.ReactElement {
   return (
     <div className="relative isolate flex min-h-screen flex-col justify-between overflow-hidden bg-background text-foreground">
       <AnimatedBackground />
-      <header className="relative z-10 border-b border-border/70 bg-background/85 backdrop-blur-md">
+      <header className="relative z-10 border-b border-border bg-background/95">
         <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-4 sm:px-8">
-          <Link
-            href={APP_ROUTES.HOME}
-            className="flex items-center gap-2.5 rounded-md transition-opacity hover:opacity-85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          >
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-sm">
-              <ShieldCheck className="h-5 w-5" aria-hidden="true" />
-            </div>
-            <div>
-              <span className="text-base font-semibold tracking-tight">
-                ClaimPilot
-              </span>
-              <Badge
-                variant="outline"
-                className="ml-2 font-mono text-[10px] uppercase"
-              >
-                {USE_MOCKS ? "Mock Mode" : "Live API"}
-              </Badge>
-            </div>
-          </Link>
+          <div className="flex items-center gap-2">
+            <BrandLogo size="md" href={APP_ROUTES.HOME} />
+            <Badge
+              variant="outline"
+              className="font-mono text-[10px] uppercase"
+            >
+              {USE_MOCKS ? "Mock Mode" : "Live API"}
+            </Badge>
+          </div>
 
           <div className="flex items-center gap-2.5">
             <ThemeToggle />
@@ -127,9 +118,12 @@ export default function HomePage(): React.ReactElement {
         {/* Hero / Product Introduction */}
         <section className="grid items-center gap-8 lg:grid-cols-12">
           <div className="space-y-5 lg:col-span-7">
-            <div className="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/10 px-3 py-1 text-xs font-medium text-primary">
-              <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>ClaimPilot · Insurance Claims Intelligence Platform</span>
+            <div className="flex items-center gap-3">
+              <BrandLogo size="lg" showWordmark={false} />
+              <div className="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/10 px-3 py-1 text-xs font-medium text-primary">
+                <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>ClaimPilot · Insurance Claims Intelligence Platform</span>
+              </div>
             </div>
             <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl lg:text-5xl">
               Multimodal claim intake meets human-led adjudication.
@@ -168,7 +162,7 @@ export default function HomePage(): React.ReactElement {
           </div>
 
           <div className="grid gap-3 sm:grid-cols-2 lg:col-span-5">
-            <Card className="border-border/80 bg-card/80">
+            <Card className="border-border bg-card transition-colors hover:border-primary/50">
               <CardHeader className="pb-2">
                 <Activity className="h-4 w-4 text-primary" aria-hidden="true" />
                 <CardTitle className="text-sm">Live SSE Pipeline</CardTitle>
@@ -178,10 +172,10 @@ export default function HomePage(): React.ReactElement {
                 scoring, and synthesis.
               </CardContent>
             </Card>
-            <Card className="border-border/80 bg-card/80">
+            <Card className="border-border bg-card transition-colors hover:border-primary/50">
               <CardHeader className="pb-2">
                 <ShieldCheck
-                  className="h-4 w-4 text-emerald-500"
+                  className="h-4 w-4 text-[#22C55E]"
                   aria-hidden="true"
                 />
                 <CardTitle className="text-sm">Strict RBAC</CardTitle>
@@ -190,10 +184,10 @@ export default function HomePage(): React.ReactElement {
                 Isolated Customer and Manager portals backed by JWT role guards.
               </CardContent>
             </Card>
-            <Card className="border-border/80 bg-card/80">
+            <Card className="border-border bg-card transition-colors hover:border-primary/50">
               <CardHeader className="pb-2">
                 <UserCheck
-                  className="h-4 w-4 text-amber-500"
+                  className="h-4 w-4 text-[#F59E0B]"
                   aria-hidden="true"
                 />
                 <CardTitle className="text-sm">HITL Overrides</CardTitle>
@@ -203,10 +197,10 @@ export default function HomePage(): React.ReactElement {
                 finalize payouts.
               </CardContent>
             </Card>
-            <Card className="border-border/80 bg-card/80">
+            <Card className="border-border bg-card transition-colors hover:border-primary/50">
               <CardHeader className="pb-2">
                 <FilePlus2
-                  className="h-4 w-4 text-sky-500"
+                  className="h-4 w-4 text-primary"
                   aria-hidden="true"
                 />
                 <CardTitle className="text-sm">Mock & Live API</CardTitle>
@@ -229,7 +223,7 @@ export default function HomePage(): React.ReactElement {
 
         {/* Role-Specific Demo Login & Portal Entry Cards */}
         <section className="grid gap-6 md:grid-cols-2">
-          <Card className="border-border/80 bg-card shadow-sm">
+          <Card className="border-border bg-card transition-colors hover:border-primary/50">
             <CardHeader>
               <div className="flex items-center justify-between">
                 <CardTitle className="flex items-center gap-2 text-lg">
@@ -275,7 +269,7 @@ export default function HomePage(): React.ReactElement {
             </CardContent>
           </Card>
 
-          <Card className="border-primary/30 bg-card shadow-sm">
+          <Card className="border-border bg-card transition-colors hover:border-primary/50">
             <CardHeader>
               <div className="flex items-center justify-between">
                 <CardTitle className="flex items-center gap-2 text-lg">
