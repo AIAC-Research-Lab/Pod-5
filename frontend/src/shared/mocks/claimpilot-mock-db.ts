@@ -22,11 +22,11 @@ export interface MockCredentialAccount {
 
 export const MOCK_ACCOUNTS: MockCredentialAccount[] = [
   {
-    email: "manager@claimpilot.ai",
+    email: "manager@insureai.dev",
     password: "DevManagerPass!2026",
     user: {
       userId: toUserId("usr-mgr-001"),
-      email: "manager@claimpilot.ai",
+      email: "manager@insureai.dev",
       fullName: "Elena Vance (Lead Adjuster)",
       role: "MANAGER",
       linkedPolicyNumber: null,
@@ -34,14 +34,14 @@ export const MOCK_ACCOUNTS: MockCredentialAccount[] = [
     },
   },
   {
-    email: "customer@claimpilot.ai",
+    email: "customer@insureai.dev",
     password: "DevCustomerPass!2026",
     user: {
       userId: toUserId("usr-cust-001"),
-      email: "customer@claimpilot.ai",
+      email: "customer@insureai.dev",
       fullName: "Marcus Sterling",
       role: "CUSTOMER",
-      linkedPolicyNumber: "POL-AUTO-2026-8841",
+      linkedPolicyNumber: "POL-AUTO-1001",
       createdAt: "2026-02-01T10:30:00Z",
     },
   },
